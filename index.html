@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>안전 체크리스트</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>안전 체크리스트</h1>
+        <p class="sub">체크 결과는 브라우저에 저장되고, CSV로 내려받아 엑셀에서 인쇄할 수 있습니다.</p>
+      </header>
+
+      <section class="card" id="historySection">
+        <h2>점검 정보</h2>
+        <div class="grid">
+          <label>
+            점검일
+            <input id="checkedAt" type="text" inputmode="numeric" placeholder="YYYY/MM/DD" />
+          </label>
+          <label>
+            설비 번호
+            <input id="equipmentNo" type="text" placeholder="예: EQ-001" />
+          </label>
+          <label>
+            점검자
+            <input id="inspector" type="text" placeholder="예: 홍길동" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>체크 항목</h2>
+        <form id="checklistForm" class="checklist-table">
+          <div class="checklist-head">
+            <div>항목</div>
+            <div>점검사항</div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">본체 및<br />제동장치</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="타이어의 마모상태" /> 타이어의 마모상태</label>
+              <label><input type="checkbox" name="items" value="브레이크 상태" /> 브레이크 상태</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">하역장치</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="체인의 상태" /> 체인의 상태</label>
+              <label><input type="checkbox" name="items" value="포크의 상하 작동 상태" /> 포크의 상하 작동 상태</label>
+              <label><input type="checkbox" name="items" value="포크의 틸트 작동 상태" /> 포크의 틸트 작동 상태</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">전기장치</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="배터리 단자의 상태" /> 배터리 단자의 상태</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">틸러<br />손잡이</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="폐로형이거나 운전자 손 보호 여부" /> 폐로형이거나 운전자 손 보호 여부</label>
+              <label><input type="checkbox" name="items" value="손에서 놓았을 때 부드럽게 자동복귀" /> 손에서 놓았을 때 부드럽게 자동복귀</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">방호<br />장치</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="이동중 바퀴에 보호가드 상태" /> 이동중 바퀴에 보호가드 상태</label>
+              <label><input type="checkbox" name="items" value="마스트 후방 화물 낙하 방지 백레스트 설치 상태" /> 마스트 후방 화물 낙하 방지 백레스트 설치 상태</label>
+              <label><input type="checkbox" name="items" value="확장 백레스트 설치 여부 (화물 높이 1.8m 이상시)" /> 확장 백레스트 설치 여부 (화물 높이 1.8m 이상시)</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">파렛트</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="심한 손상, 변형 또는 부식 상태" /> 심한 손상, 변형 또는 부식 상태</label>
+              <label><input type="checkbox" name="items" value="파렛트 도어락 상태" /> 파렛트 도어락 상태</label>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="item-col">작업<br />및<br />운전</div>
+            <div class="detail-col">
+              <label><input type="checkbox" name="items" value="지정된 운전자 사용여부" /> 지정된 운전자 사용여부</label>
+              <label><input type="checkbox" name="items" value="최대 적재하중 이하로 운영" /> 최대 적재하중 이하로 운영</label>
+              <label><input type="checkbox" name="items" value="중량물이 커서 운전자 시야가 미확보시 유도자 배치나 후진으로 운전 여부" /> 중량물이 커서 운전자 시야가 미확보시 유도자 배치나 후진으로 운전 여부</label>
+              <label><input type="checkbox" name="items" value="제한속도 5km/h 준수여부" /> 제한속도 5km/h 준수여부</label>
+              <label><input type="checkbox" name="items" value="포크 안쪽으로 화물 적재 여부" /> 포크 안쪽으로 화물 적재 여부</label>
+              <label><input type="checkbox" name="items" value="운전자 외 탑승금지 여부" /> 운전자 외 탑승금지 여부</label>
+            </div>
+          </div>
+        </form>
+        <label class="block">
+          특이사항
+          <textarea id="notes" rows="3" placeholder="발견 사항을 입력하세요"></textarea>
+        </label>
+        <div class="actions">
+          <button id="saveBtn" class="primary" type="button">저장</button>
+          <button id="resetBtn" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>저장된 이력</h2>
+          <div class="actions">
+            <button id="exportBtn" type="button">CSV 내보내기</button>
+            <button id="clearBtn" class="ghost" type="button">전체 삭제</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>점검일</th>
+                <th>점검자</th>
+                <th>설비 번호</th>
+                <th>체크 항목</th>
+                <th>특이사항</th>
+                <th>삭제</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="./qr.html">QR 코드 만들기</a>
+      </footer>
+    </main>
+
+    <script>
+      const apiUrl = "https://script.google.com/macros/s/AKfycbzRjWlANEpECjyIZxllVqKGJL8m-r8zCqMQ_Q1ld2zoPhFSm5KDT9KOTdQ_8HaX1-WG/exec";
+      const hiddenKeyStorage = "safetyChecklistHiddenKeys";
+      const checkedAt = document.getElementById("checkedAt");
+      const equipmentNo = document.getElementById("equipmentNo");
+      const inspector = document.getElementById("inspector");
+      const notes = document.getElementById("notes");
+      const saveBtn = document.getElementById("saveBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const exportBtn = document.getElementById("exportBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const tableBody = document.querySelector("#historyTable tbody");
+      const checklistForm = document.getElementById("checklistForm");
+
+      const isMobileDevice = () => /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+      if (isMobileDevice()) {
+        document.body.classList.add("hide-history");
+      }
+
+      const defaultDate = () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}/${month}/${day}`;
+      };
+
+      checkedAt.value = defaultDate();
+
+      const fetchHistory = async () => {
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error("fetch_failed");
+        }
+        const payload = await res.json();
+        const data = payload.data || [];
+        return data.map((row) => {
+          const itemsText = row.items || "";
+          const items = itemsText ? String(itemsText).split(" | ").filter(Boolean) : [];
+          return {
+            id: row.id || "",
+            rowIndex: row.rowIndex || "",
+            checkedAt: row.checkedAt || "",
+            equipmentNo: row.equipmentNo || row.equipment || "",
+            inspector: row.inspector || "",
+            items,
+            notes: row.notes || ""
+          };
+        });
+      };
+
+      const loadHiddenKeys = () => {
+        try {
+          return new Set(JSON.parse(localStorage.getItem(hiddenKeyStorage)) || []);
+        } catch {
+          return new Set();
+        }
+      };
+
+      const saveHiddenKeys = (set) => {
+        localStorage.setItem(hiddenKeyStorage, JSON.stringify(Array.from(set)));
+      };
+
+      const getRowKey = (row, index) => {
+        if (row.id) {
+          return `id:${row.id}`;
+        }
+        if (row.rowIndex) {
+          return `row:${row.rowIndex}`;
+        }
+        const fallback = [
+          row.checkedAt || "",
+          row.inspector || "",
+          row.items.join("|"),
+          row.notes || "",
+          index
+        ].join("||");
+        return `hash:${fallback}`;
+      };
+
+      const normalizeDate = (value) => {
+        if (!value) {
+          return "";
+        }
+        const text = String(value).trim();
+        if (/^\d{4}-\d{2}-\d{2}T/.test(text)) {
+          return text.slice(0, 10).replace(/-/g, "/");
+        }
+        if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+          return text.replace(/-/g, "/");
+        }
+        if (/^\d{4}\/\d{2}\/\d{2}$/.test(text)) {
+          return text;
+        }
+        return "";
+      };
+
+      const escapeCsv = (value) => {
+        const text = String(value ?? "");
+        if (/[",\n]/.test(text)) {
+          return '"' + text.replace(/"/g, '""') + '"';
+        }
+        return text;
+      };
+
+      const renderHistory = async () => {
+        try {
+          const rows = await fetchHistory();
+          const totalItems = checklistForm.querySelectorAll("input[name='items']").length;
+          const hiddenKeys = loadHiddenKeys();
+          tableBody.innerHTML = "";
+          rows.forEach((row, index) => {
+            const rowKey = getRowKey(row, index);
+            if (hiddenKeys.has(rowKey)) {
+              return;
+            }
+            const itemLines = row.items.map((item) => `<li>${item}</li>`).join("");
+            const summary = `총 ${totalItems}가지 항목 중 ${row.items.length}가지 체크 완료`;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+            <td>${normalizeDate(row.checkedAt) || row.checkedAt}</td>
+            <td>${row.inspector}</td>
+            <td>${row.equipmentNo || ""}</td>
+            <td>
+              <div class="check-summary">${summary}</div>
+              <ul class="check-items">${itemLines}</ul>
+            </td>
+            <td>${row.notes || ""}</td>
+            <td><button class="delete-btn" type="button" data-key="${rowKey}">삭제</button></td>
+            `;
+            tableBody.appendChild(tr);
+          });
+        } catch {
+          alert("이력을 불러오지 못했습니다. 네트워크 상태를 확인하세요.");
+        }
+      };
+
+      const getCheckedItems = () => {
+        return Array.from(checklistForm.querySelectorAll("input[name='items']:checked"))
+          .map((item) => item.value);
+      };
+
+      const buildId = () => {
+        if (window.crypto && crypto.randomUUID) {
+          return crypto.randomUUID();
+        }
+        return `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      };
+
+      saveBtn.addEventListener("click", async () => {
+        const items = getCheckedItems();
+        const normalizedDate = normalizeDate(checkedAt.value);
+        if (!normalizedDate) {
+          alert("점검일시를 입력하세요.");
+          return;
+        }
+        if (!inspector.value.trim()) {
+          alert("점검자를 입력하세요.");
+          return;
+        }
+        if (items.length === 0) {
+          alert("체크 항목을 1개 이상 선택하세요.");
+          return;
+        }
+
+        const payload = {
+          id: buildId(),
+          checkedAt: normalizedDate,
+          equipmentNo: equipmentNo.value.trim(),
+          inspector: inspector.value.trim(),
+          items: items.join(" | "),
+          notes: notes.value.trim()
+        };
+        try {
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            throw new Error("save_failed");
+          }
+        } catch {
+          alert("저장에 실패했습니다. 네트워크 상태를 확인하세요.");
+          return;
+        }
+        alert("저장 완료되었습니다.");
+        await renderHistory();
+        checklistForm.reset();
+        notes.value = "";
+        equipmentNo.value = "";
+        checkedAt.value = defaultDate();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        checklistForm.reset();
+        notes.value = "";
+        equipmentNo.value = "";
+        checkedAt.value = defaultDate();
+      });
+
+      exportBtn.addEventListener("click", async () => {
+        let rows = [];
+        try {
+          rows = await fetchHistory();
+        } catch {
+          alert("이력을 불러오지 못했습니다. 네트워크 상태를 확인하세요.");
+          return;
+        }
+        const hiddenKeys = loadHiddenKeys();
+        const visibleRows = rows.filter((row, index) => !hiddenKeys.has(getRowKey(row, index)));
+        if (visibleRows.length === 0) {
+          alert("내보낼 이력이 없습니다.");
+          return;
+        }
+        const header = ["점검일", "점검자", "설비 번호", "체크 항목", "특이사항"];
+        const totalItems = checklistForm.querySelectorAll("input[name='items']").length;
+        const csvLines = [header.join(",")];
+        visibleRows.forEach((row) => {
+          const summary = `총 ${totalItems}가지 항목 중 ${row.items.length}가지 체크 완료`;
+          csvLines.push([
+            escapeCsv(normalizeDate(row.checkedAt) || row.checkedAt),
+            escapeCsv(row.inspector),
+            escapeCsv(row.equipmentNo || ""),
+            escapeCsv(summary),
+            escapeCsv(row.notes)
+          ].join(","));
+          row.items.forEach((item) => {
+            csvLines.push([
+              "",
+              "",
+              "",
+              escapeCsv(item),
+              ""
+            ].join(","));
+          });
+        });
+        const csvBody = csvLines.join("\n");
+
+        const csv = "\uFEFF" + csvBody;
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "safety-checklist-history.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      clearBtn.addEventListener("click", async () => {
+        if (!confirm("전체 이력을 삭제할까요?")) {
+          return;
+        }
+        const rows = await fetchHistory();
+        const hiddenKeys = loadHiddenKeys();
+        rows.forEach((row, index) => hiddenKeys.add(getRowKey(row, index)));
+        saveHiddenKeys(hiddenKeys);
+        await renderHistory();
+      });
+
+      tableBody.addEventListener("click", async (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) {
+          return;
+        }
+        if (!target.classList.contains("delete-btn")) {
+          return;
+        }
+        const rowKey = target.getAttribute("data-key");
+        if (!rowKey) {
+          alert("삭제할 항목을 찾지 못했습니다.");
+          return;
+        }
+        if (!confirm("이 항목을 삭제할까요?")) {
+          return;
+        }
+        const hiddenKeys = loadHiddenKeys();
+        hiddenKeys.add(rowKey);
+        saveHiddenKeys(hiddenKeys);
+        await renderHistory();
+      });
+
+      renderHistory();
+    </script>
+  </body>
+</html>
